@@ -1,0 +1,12 @@
+#Antigravity配置
+.agent
+
+#虚拟环境
+myvenv
+__pycache__
+
+#临时数据
+data
+
+#测试文件
+test
