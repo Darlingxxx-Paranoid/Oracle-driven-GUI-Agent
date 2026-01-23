@@ -13,7 +13,7 @@ class VisionLLM(BaseLLM):
 
         content = [{"type": "text", "text": req.user}]
         for img in req.images:
-            content.append({"type": "image_url", "image_url": img})
+            content.append({"type": "image_url", "image_url":{"url": img}})
 
         if not req.response_format ==None:
             #输出格式固定，用parse方法
