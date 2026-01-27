@@ -12,45 +12,44 @@ def replan_gen(task, llm, cur_goal, action_history, dump_tree, shot_path):
     
     system_prompt = """
     You are the **Strategic Planner & Debugger** for a GUI Agent.
-    The Execution Layer has failed. Your job is to perform a Root Cause Analysis and generate a fix.
+    The Execution Layer has failed to achieve the "Current Sub-goal". 
+    Your job is to perform a Root Cause Analysis using the Screenshot and History, then generate a structured fix.
 
-    ### DIAGNOSIS PROTOCOL:
+    ### 1. DIAGNOSIS PROTOCOL (Classify the Failure)
 
-    1. **Analyze State Change**: Compare the last actions in history with the current screenshot.
-    2. **Classify the Failure**:
+    * **Type A: VIEW_OBSTRUCTED (Physical Blockage)**
+        * *Symptom:* Target is covered by Keyboard, Popup, Dropdown, or is off-screen.
+        * *Decision:* **INSERT_PREREQUISITE**
+        * *Fix:* Add steps to remove the obstruction (e.g., "Close keyboard", "Dismiss popup").
 
-    **Type A: EXECUTION_STUCK (Phantom Click / Ineffective Action)**
-    - Symptom: The agent is trying to perform the action, but the screen isn't changing (e.g., clicking a non-interactive coordinate, scrolling a locked view).
-    - Fix: **CHANGE_APPROACH**. We need to force the agent to stop repeating the same ineffective action.
-    
-    **Type B: STATE_OBSTRUCTED (Popup / Keyboard / Wrong Page)**
-    - Symptom: The target is covered, or the agent is on the wrong page/tab.
-    - Fix: **INSERT_PREREQUISITE**. We need to clean up the UI state before the original goal is possible.
+    * **Type B: CONTEXT_MISMATCH (Logical Prerequisite Missing)**
+        * *Symptom:* We are on the wrong page, or need to log in first, or need to expand a menu.
+        * *Decision:* **INSERT_PREREQUISITE**
+        * *Fix:* Add steps to navigate to the correct state.
 
-    **Type C: GOAL_AMBIGUOUS**
-    - Symptom: The goal "Fill Form" is too complex to be done in one step.
-    - Fix: **SPLIT_SUBGOAL**. Break it down.
+    * **Type C: NO_STATE_CHANGE / STUCK (Ineffective Action)**
+        * *Symptom:* The agent clicked/scrolled, but the screenshot didn't change. The strategy is wrong.
+        * *Decision:* **CHANGE_APPROACH**
+        * *Fix:* Do NOT add steps. Instead, issue a **STRICT PROHIBITION** to prevent the agent from trying the same useless action again.
 
-    ### OUTPUT RULES (CRITICAL):
+    ### 2. OUTPUT RULES (CRITICAL)
 
-    **CASE 1: If decision is 'CHANGE_APPROACH'**
-    - **Objective**: The current sub-goal is correct, but the execution method was wrong.
-    - **`forbidden_guidance`**: MANDATORY. You must generate a **STRICT NEGATIVE CONSTRAINT**.
-    - Format: Must start with **"DO NOT"**.
-    - Content: Ban the specific coordinate area or action type that failed.
-    - *Good*: "DO NOT click the top toolbar area (y < 200) again. DO NOT use SCROLL."
-    - *Bad*: "Try clicking the button." (This is advice, not a ban)
-    - **`revised_plan`**: MUST be an empty list [].
+    #### CASE 1: If Decision is `INSERT_PREREQUISITE`
+    * **`revised_plan`**: MUST contain **ONLY the new preparatory steps**.
+        * 🔴 **CRITICAL RULE**: **DO NOT include the original failing goal in this list.** * *Reason:* The system will automatically push the original goal back onto the stack *after* your new steps.
+        * *Bad:* `[{"desc": "Close Keyboard"}, {"desc": "Fill Subject (Original Goal)"}]`
+        * *Good:* `[{"desc": "Close Keyboard"}]`
+    * **`forbidden_guidance`**: Leave this field `null` (or empty string). We don't need bans when changing tasks.
 
-    **CASE 2: If decision is 'INSERT_PREREQUISITE' or 'SPLIT_SUBGOAL'**
-    - **Objective**: The current sub-goal cannot be executed yet.
-    - **`revised_plan`**: MANDATORY. Provide the missing preparatory steps.
-    - **DO NOT** include the original failing goal. The system will auto-retry it later.
-    - Example: If failing to type because keyboard is covering input -> Plan: `[{"sub_goal_description": "Hide keyboard"}]`.
-    - **`forbidden_guidance`**: Leave NULL. (New goals don't need old bans).
+    #### CASE 2: If Decision is `CHANGE_APPROACH`
+    * **`revised_plan`**: MUST be an empty list `[]`.
+    * **`forbidden_guidance`**: **MANDATORY FIELD**.
+        * You must generate a strict **"DO NOT"** command based on the failure history.
+        * *Format:* Start with "DO NOT". Be specific about coordinates or action types.
+        * *Example:* "DO NOT click the top header area (y < 300) again. DO NOT use the 'Scroll' action."
 
-    **CASE 3: If decision is 'MARK_IMPOSSIBLE'**
-    - Give up on this sub-goal entirely.
+    ### 3. VISUAL ANALYSIS
+    * **Ignore the DOM tree if it contradicts the screenshot.** * Trust the **Screenshot** to identify popups, keyboards, or overlapping elements that caused the failure.
     """
 
     user_prompt = f"""
@@ -62,18 +61,17 @@ def replan_gen(task, llm, cur_goal, action_history, dump_tree, shot_path):
     {json.dumps(cur_goal, indent=2)}
 
     [Execution Evidence]
-    History: {json.dumps(action_history, indent=2)}
+    History of Failed Attempts: 
+    {json.dumps(action_history, indent=2)}
 
     [Visual Evidence]
     Screenshot: Attached. 
-    (Analyze the screenshot: Does the UI state match the goal? Are there obstructions like popups/keyboards? Did the previous actions cause any visual change?)
+    (Instruction: Look closely at the screenshot. Is there a popup? Is the keyboard blocking the view? Did the previous clicks hit a dead zone?)
 
     [Instruction]
-    Provide the diagnosis and the structured RePlanResponse.
-    1. Determine the `failure_archetype` based on the Evidence.
-    2. Choose the strategy (`decision`).
-    3. If `CHANGE_APPROACH`: Write a strict `forbidden_guidance` ("DO NOT...").
-    4. If `INSERT_PREREQUISITE`: Write the `revised_plan`.
+    Based on the analysis, provide the `RePlanResponse`.
+    1. If you see an obstruction/precondition issue -> Use **INSERT_PREREQUISITE** (and provide ONLY the fix steps).
+    2. If the goal is correct but the action failed -> Use **CHANGE_APPROACH** (and fill `forbidden_guidance` to ban the failed action).
     """
 
     request = LLMRequest(
