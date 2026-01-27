@@ -1,0 +1,11 @@
+{
+  "constraints": [
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the recipient email address has been entered in the 'To' field.",
+      "target_element": "'To' (recipient) input field",
+      "expected_value": "221240051@smail.nju.edu.cn",
+      "verification_logic": "EXACT_MATCH"
+    }
+  ]
+}

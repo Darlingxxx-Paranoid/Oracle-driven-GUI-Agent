@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the Gmail app is back on the inbox (Primary) thread list, indicating compose view has closed after sending.",
+      "target_element": "Main content area (inbox list)",
+      "expected_value": "Primary inbox message list is visible (thread rows with sender names) and no compose screen is shown.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Look for a send confirmation snackbar/toast indicating the message was sent successfully.",
+      "target_element": "Snackbar/toast notification area (typically bottom of screen)",
+      "expected_value": "Sent",
+      "verification_logic": "CONTAINS"
+    }
+  ]
+}

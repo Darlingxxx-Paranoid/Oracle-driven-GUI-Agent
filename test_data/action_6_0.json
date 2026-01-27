@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "No failed attempts in history. To achieve the sub-goal, I will enter the meeting notification text into the email body field. I am targeting the message body EditText labeled \"Compose email\" (index 24) and typing the full notification including the date and time 2026-01-27 14:00.",
+    "action_type": "type",
+    "target_element_index": 24,
+    "coordinates": [
+      540,
+      824
+    ],
+    "input_text": "Hello,\n\nThis is a reminder that we have a meeting scheduled at 2026-01-27 14:00.\n\nBest regards,",
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.9
+  }
+]

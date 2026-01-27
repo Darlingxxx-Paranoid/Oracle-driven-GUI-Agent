@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The override instruction says not to scroll and instead tap the Subject field and start typing. The Subject field is already visible (EditText labeled 'Subject', index 13), so I will tap it to place the cursor there.",
+    "action_type": "click",
+    "target_element_index": 13,
+    "coordinates": [
+      540,
+      677
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.93
+  }
+]

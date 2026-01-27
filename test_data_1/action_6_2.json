@@ -1,0 +1,41 @@
+[
+  {
+    "reasoning": "Subject field is not visible yet; per override, first remove focus from the To/recipient area by tapping top toolbar whitespace near the icons (not the To field). Tap on empty space in the top bar area to ensure focus is cleared before swiping from blank area.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      230
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.75
+  },
+  {
+    "reasoning": "Subject field is not visible yet and focus may be on the recipient area. Per override, first tap the top toolbar whitespace near the icons (not the To field) to remove focus before swiping up from a blank area to reveal Subject. I’ll tap the empty whitespace in the top toolbar area.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      120
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  },
+  {
+    "reasoning": "Subject field isn’t visible yet, and the override instructs to avoid interacting with the To/recipient area. To remove focus safely and prepare to swipe up from a blank area, I will tap a large blank white area below the recipient section (outside the To field).",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      1900
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  }
+]

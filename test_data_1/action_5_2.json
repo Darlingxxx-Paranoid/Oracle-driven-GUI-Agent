@@ -1,0 +1,41 @@
+[
+  {
+    "reasoning": "Subject field is not visible yet and To field appears focused. Per override, first tap a blank white area outside the To field to remove focus before swiping up to reveal Subject. I will tap the blank area below the recipient section.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      980
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  },
+  {
+    "reasoning": "Subject field is not visible yet and the To field currently has focus (cursor shown). Per override, first remove focus by tapping a blank white area outside the To field, then we can swipe up to reveal Subject without scrolling the To area.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      1200
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  },
+  {
+    "reasoning": "Subject field is not visible yet and focus is currently on the To EditText (cursor shown). Per override, first tap a blank white area to remove focus without scrolling the To field area. I will tap the empty whitespace below the recipient section to dismiss focus/keyboard.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      950
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.64
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "constraints": [
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the recipient email is present in the To field.",
+      "target_element": "To field recipient text",
+      "expected_value": "221240051@smail.nju.edu.cn",
+      "verification_logic": "EXACT_MATCH"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify the recipient autocomplete/suggestion dropdown is dismissed (no suggestion row shown).",
+      "target_element": "Recipient suggestion panel under To field",
+      "expected_value": "No recipient suggestion panel/list is visible under the To field",
+      "verification_logic": "IS_NOT_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify the 'Add recipient' suggestion row is not visible anymore.",
+      "target_element": "Suggestion row labeled 'Add recipient'",
+      "expected_value": "'Add recipient' row is not visible",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "reasoning": "We need to fill the Subject field, but the current screen only shows From/To and suggestions; Subject isn’t visible yet. No failed attempts exist, so this is a new approach: scroll down within the compose view to reveal the Subject line.",
+    "action_type": "scroll",
+    "target_element_index": 14,
+    "coordinates": [
+      540,
+      1352
+    ],
+    "input_text": null,
+    "scroll_direction": "down",
+    "key_name": null,
+    "confidence": 0.74
+  },
+  {
+    "reasoning": "Scrolling the ScrollView (index 14) down previously failed to reveal the Subject field. Instead of repeating that, I will dismiss/confirm the recipient suggestions and move focus to the next field by pressing ENTER, which should advance the cursor to the Subject line without scrolling.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "ENTER",
+    "confidence": 0.74
+  }
+]

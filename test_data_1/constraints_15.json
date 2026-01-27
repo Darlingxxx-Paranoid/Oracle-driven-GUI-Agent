@@ -1,0 +1,11 @@
+{
+  "constraints": [
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the email body contains a meeting notification with the specified time.",
+      "target_element": "Email body (message content) field",
+      "expected_value": "meeting at 2026-01-27 14:00",
+      "verification_logic": "CONTAINS"
+    }
+  ]
+}

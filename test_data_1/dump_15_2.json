@@ -1,0 +1,208 @@
+[
+  {
+    "class": "ImageButton",
+    "desc": "Navigate up",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,146][147,293]",
+    "index": 0
+  },
+  {
+    "class": "Button",
+    "desc": "Help me write",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[573,156][700,282]",
+    "index": 1
+  },
+  {
+    "class": "Button",
+    "desc": "Attach",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[700,156][827,282]",
+    "index": 2
+  },
+  {
+    "class": "Button",
+    "desc": "Send",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[827,156][954,282]",
+    "index": 3
+  },
+  {
+    "class": "ImageView",
+    "desc": "More options",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,156][1080,282]",
+    "index": 4
+  },
+  {
+    "class": "ScrollView",
+    "action": [
+      "input"
+    ],
+    "bounds": "[0,304][1080,2337]",
+    "index": 5
+  },
+  {
+    "class": "TextView",
+    "text": "From",
+    "desc": "From",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,304][189,451]",
+    "index": 6
+  },
+  {
+    "class": "TextView",
+    "text": "qinchenjiang17@gmail.com",
+    "bounds": "[189,345][1080,409]",
+    "index": 7
+  },
+  {
+    "class": "RelativeLayout",
+    "desc": "Recipients: 221240051@smail.nju.edu.cn,",
+    "bounds": "[0,452][1080,600]",
+    "index": 8
+  },
+  {
+    "class": "ViewGroup",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,463][1080,589]",
+    "index": 9
+  },
+  {
+    "class": "Button",
+    "text": "221240051@smail.nju.edu.cn",
+    "desc": "221240051@smail.nju.edu.cn, 221240051@smail.nju.edu.cn",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[189,463][817,589]",
+    "index": 10
+  },
+  {
+    "class": "TextView",
+    "text": "To",
+    "bounds": "[0,452][109,600]",
+    "index": 11
+  },
+  {
+    "class": "ImageView",
+    "desc": "Add Cc/Bcc",
+    "action": [
+      "click"
+    ],
+    "bounds": "[933,452][1080,599]",
+    "index": 12
+  },
+  {
+    "class": "EditText",
+    "text": "Meeting on 2026-01-27 14:00",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,601][1038,753]",
+    "index": 13
+  },
+  {
+    "class": "WebView",
+    "action": [
+      "input"
+    ],
+    "bounds": "[42,754][1039,1174]",
+    "index": 14
+  },
+  {
+    "class": "EditText",
+    "text": "Hello,\nThis is a reminder that we have a meeting scheduled at 2026-01-27 14:00.\nBest regards,",
+    "action": [
+      "input"
+    ],
+    "bounds": "[42,796][1039,1132]",
+    "index": 15
+  },
+  {
+    "class": "View",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1174][1080,2337]",
+    "index": 16
+  },
+  {
+    "class": "TextView",
+    "text": "8:47",
+    "desc": "8:47 AM",
+    "bounds": "[47,47][151,90]",
+    "index": 17
+  },
+  {
+    "class": "ImageView",
+    "desc": "Find Hub notification: ",
+    "bounds": "[151,1][209,136]",
+    "index": 18
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[209,1][267,136]",
+    "index": 19
+  },
+  {
+    "class": "ImageView",
+    "desc": "Settings notification: ",
+    "bounds": "[267,1][325,136]",
+    "index": 20
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[325,1][383,136]",
+    "index": 21
+  },
+  {
+    "class": "ImageView",
+    "desc": "Android System notification: ",
+    "bounds": "[383,1][441,136]",
+    "index": 22
+  },
+  {
+    "class": "ImageView",
+    "desc": "Wifi signal full.",
+    "bounds": "[891,48][930,87]",
+    "index": 23
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "T-Mobile, two bars.",
+    "bounds": "[930,39][969,97]",
+    "index": 24
+  },
+  {
+    "class": "LinearLayout",
+    "desc": "Battery 100 percent.",
+    "bounds": "[985,51][1005,85]",
+    "index": 25
+  }
+]

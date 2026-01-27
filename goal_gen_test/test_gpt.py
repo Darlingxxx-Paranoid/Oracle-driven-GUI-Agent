@@ -1,16 +1,14 @@
 from LLMService.client_factory import LLMService
 from LLMService.types import LLMRequest,LLMResponse
 from utils.utils import encode_image_to_url
-from DataStructure.DS import GlobalGoalDecomposition
+from DataStructure.goal import init_goal_seq
 import json
+import logging
 import os
 
-def main():
-    llm_service = LLMService()
+def goal_gen(task: str,llm:LLMService,image_path:str)->init_goal_seq:
+    logging.info(f"Entered goal_gen with task: {task} and image: {image_path}")
     
-    task="Send a email to 221240051@smail.nju.edu.cn to notice the meeting at 2026-01-17 14:00 using Gmail"
-    # 读取文件
-    image_path="data/1768552784.png"
     image_url=encode_image_to_url(image_path)
 
     system_prompt = """
@@ -36,31 +34,25 @@ def main():
     Based on the provided screenshot and the task, generate the semantic milestones ($M$) for the GUI Agent to execute this task. 
     """
 
+    logging.debug("Sending request to LLM for goal generation...")
     request=LLMRequest(
         system=system_prompt,
         user=user_prompt,
         images=[image_url],
-        response_format=GlobalGoalDecomposition
+        response_format=init_goal_seq
     )
 
-    response = llm_service.vision.generate(request)
+    response = llm.vision.generate(request)
     try:
-        result = response.raw.choices[0].message.parsed
+        result: init_goal_seq= response.raw.choices[0].message.parsed
+        logging.info("Goal generation successful.")
     except AttributeError:
-        print("错误：请检查 LLMResponse 的属性以找到 parsed 对象。")
-        print(f"当前 response 类型: {type(response)}")
-        print(f"当前 response 内容: {response}")
+        logging.error("Error: Please check LLMResponse properties to find parsed object.")
+        logging.error(f"Current response type: {type(response)}")
+        logging.error(f"Current response content: {response}")
         return
-
-    # --- 保存逻辑 ---
-    output_file = "data/goal.json"
-    os.makedirs(os.path.dirname(output_file), exist_ok=True)
-
-    with open(output_file, "w", encoding="utf-8") as f:
-        # 这里的 result 应该是 GlobalGoalDecomposition 的实例
-        f.write(result.model_dump_json(indent=2))
         
-    print(f"Goal saved to {output_file}")
+    return result
     
     
 

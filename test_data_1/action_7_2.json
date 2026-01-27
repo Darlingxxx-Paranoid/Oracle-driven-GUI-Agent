@@ -1,0 +1,32 @@
+[
+  {
+    "reasoning": "Sub-goal is to reach and fill the Subject field, but the screen currently shows the recipient area with an 'Add recipient' dropdown/list indicating the To field still has focus. Per override instruction, dismiss recipient dropdown/focus without scrolling in the To area by pressing Android Back once.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.9
+  },
+  {
+    "reasoning": "Recipient dropdown/focus is still showing ('Add recipient' suggestion list) and Subject field is not visible, so the subject is not filled yet. Per override instruction, press Android BACK once to dismiss the recipient dropdown/focus without scrolling in the To area, preparing to reveal the Subject field next.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.92
+  },
+  {
+    "reasoning": "Recipient dropdown/focus is still active (suggestions shown under To). Per override instruction, dismiss it by pressing Android BACK once so we can later reveal and fill the Subject field without scrolling in the recipient area.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.82
+  }
+]

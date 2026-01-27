@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Compose view should close after sending; if still in compose view, the Send (paper-plane) button indicates the message has not been sent.",
+      "target_element": "Top-right Send (paper-plane) button",
+      "expected_value": "Send (paper-plane) button is not visible (compose screen dismissed).",
+      "verification_logic": "IS_NOT_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "A successful send typically shows a transient confirmation (e.g., snackbar/toast) like 'Sent'.",
+      "target_element": "Bottom snackbar/toast confirmation message",
+      "expected_value": "Sent",
+      "verification_logic": "CONTAINS"
+    }
+  ]
+}

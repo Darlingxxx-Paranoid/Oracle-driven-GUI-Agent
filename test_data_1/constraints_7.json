@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the Subject field is visible in the compose screen (indicating the view has been scrolled to where Subject can be filled).",
+      "target_element": "Subject input field",
+      "expected_value": "A visible 'Subject' input row/field is present below the To/recipients area.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify that the Subject line has been filled with a meeting-notification subject (not empty).",
+      "target_element": "Subject input field text",
+      "expected_value": "Meeting notification",
+      "verification_logic": "CONTAINS"
+    }
+  ]
+}

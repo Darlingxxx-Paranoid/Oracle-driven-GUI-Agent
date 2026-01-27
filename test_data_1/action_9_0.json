@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The recipient autocomplete dropdown is still visible, showing a suggestion row with “Add recipient” and the email address. To confirm/add the recipient and dismiss the suggestion panel, tap that suggestion row (RelativeLayout containing the email).",
+    "action_type": "click",
+    "target_element_index": 11,
+    "coordinates": [
+      540,
+      667
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.92
+  }
+]

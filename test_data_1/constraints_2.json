@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the Gmail compose draft window is open (showing fields like 'To', 'Subject', and message body or a 'Compose' header), indicating a new email is ready for input.",
+      "target_element": "Compose email draft window",
+      "expected_value": "Compose screen/draft view is visible with recipient/subject/body fields.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the inbox message list is not the primary view (compose draft should overlay/replace inbox).",
+      "target_element": "Inbox thread list (Primary tab)",
+      "expected_value": "Inbox message list is not the main visible screen.",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

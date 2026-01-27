@@ -1,0 +1,541 @@
+[
+  {
+    "class": "ScrollView",
+    "action": [
+      "scroll"
+    ],
+    "bounds": "[0,0][1080,2400]",
+    "index": 0
+  },
+  {
+    "class": "EditText",
+    "text": "Search in mail",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,157][932,304]",
+    "index": 1
+  },
+  {
+    "class": "ImageButton",
+    "desc": "Open navigation drawer",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[53,167][179,293]",
+    "index": 2
+  },
+  {
+    "class": "TextView",
+    "text": "Search in mail",
+    "bounds": "[179,199][441,261]",
+    "index": 3
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Signed in as Qinchen Jiang qinchenjiang17@gmail.com\nGoogle One account.\nAccount and settings.",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[798,167][932,293]",
+    "index": 4
+  },
+  {
+    "class": "ImageView",
+    "desc": "Gemini",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[942,167][1069,294]",
+    "index": 5
+  },
+  {
+    "class": "HorizontalScrollView",
+    "action": [
+      "scroll",
+      "input"
+    ],
+    "bounds": "[0,325][1080,472]",
+    "index": 6
+  },
+  {
+    "class": "Button",
+    "text": "Sent",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,325][245,451]",
+    "index": 7
+  },
+  {
+    "class": "Button",
+    "text": "To",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[266,325][432,451]",
+    "index": 8
+  },
+  {
+    "class": "Button",
+    "text": "Attachment",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[453,325][777,451]",
+    "index": 9
+  },
+  {
+    "class": "Button",
+    "text": "Date",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[798,325][1004,451]",
+    "index": 10
+  },
+  {
+    "class": "Button",
+    "text": "Is unread",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[1025,325][1080,451]",
+    "index": 11
+  },
+  {
+    "class": "RecyclerView",
+    "action": [
+      "scroll",
+      "input"
+    ],
+    "bounds": "[0,315][1080,2400]",
+    "index": 12
+  },
+  {
+    "class": "TextView",
+    "text": "Sent",
+    "bounds": "[42,462][111,567]",
+    "index": 13
+  },
+  {
+    "class": "ImageView",
+    "desc": "Filter icon",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[975,462][1038,567]",
+    "index": 14
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: 221240051, , Meeting on 2026-01-27 14:00, Hello, This is a reminder that we have a meeting scheduled at 2026-01-27 14:00. Best regards,, ,  at 8:49 AM",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,567][1080,814]",
+    "index": 15
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,567][189,756]",
+    "index": 16
+  },
+  {
+    "class": "TextView",
+    "text": "To: 221240051",
+    "bounds": "[189,609][898,662]",
+    "index": 17
+  },
+  {
+    "class": "TextView",
+    "text": "8:49 AM",
+    "bounds": "[898,619][1038,659]",
+    "index": 18
+  },
+  {
+    "class": "TextView",
+    "text": "Meeting on 2026-01-27 14:00",
+    "bounds": "[189,670][954,717]",
+    "index": 19
+  },
+  {
+    "class": "TextView",
+    "text": "Hello, This is a reminder that we have a meeting scheduled at 2026-01-27 14:00. Best regards,",
+    "bounds": "[189,725][954,772]",
+    "index": 20
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: shendanfeng, , 姜钦宸-GUI Agent实习生, 您好，我是姜钦宸，南京大学匡亚明学院计算机方向学生，目前大四，已经保研至南京大学软件学院，预计九月份入学，三月可到岗，实习时长可以保证六个月。本人在课题组的研究方向是GUI Agent，有过GUI Agent benchmark的开发经验，同时现在毕业论文的方向也是GUI Agent，此外有较多LLM在软件开发、软件测试应用的经验。, ,  on Jan 21",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,814][1080,1170]",
+    "index": 21
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,814][189,1003]",
+    "index": 22
+  },
+  {
+    "class": "TextView",
+    "text": "To: shendanfeng",
+    "bounds": "[189,856][927,909]",
+    "index": 23
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 21",
+    "bounds": "[927,866][1038,906]",
+    "index": 24
+  },
+  {
+    "class": "TextView",
+    "text": "姜钦宸-GUI Agent实习生",
+    "bounds": "[189,917][954,971]",
+    "index": 25
+  },
+  {
+    "class": "TextView",
+    "text": "您好，我是姜钦宸，南京大学匡亚明学院计算机方向学生，目前大四，已经保研至南京大学软件学院，预计九月份入学，三月可到岗，实习时长可以保证六个月。本人在课题组的研究方向是GUI Agent，有过GUI Agent benchmark的开发经验，同时现在毕业论文的方向也是GUI Agent，此外有较多LLM在软件开发、软件测试应用的经验。",
+    "bounds": "[189,979][954,1033]",
+    "index": 26
+  },
+  {
+    "class": "ImageView",
+    "desc": "PDF",
+    "bounds": "[215,1067][262,1114]",
+    "index": 27
+  },
+  {
+    "class": "TextView",
+    "text": "jqc简历",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[278,1054][403,1128]",
+    "index": 28
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: zhaozelin.1., , 姜钦宸-代码大模型实习生简历, 本人在南京大学课题组有使用大模型进行代码分析以及使用大模型辅助软件测试开发的经验，基础扎实，编程能力强预计实习时间：三月中旬 实习时长：6个月以上, ,  on Jan 20",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1170][1080,1526]",
+    "index": 29
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1170][189,1359]",
+    "index": 30
+  },
+  {
+    "class": "TextView",
+    "text": "To: zhaozelin.1.",
+    "bounds": "[189,1212][918,1265]",
+    "index": 31
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 20",
+    "bounds": "[918,1222][1038,1262]",
+    "index": 32
+  },
+  {
+    "class": "TextView",
+    "text": "姜钦宸-代码大模型实习生简历",
+    "bounds": "[189,1273][954,1327]",
+    "index": 33
+  },
+  {
+    "class": "TextView",
+    "text": "本人在南京大学课题组有使用大模型进行代码分析以及使用大模型辅助软件测试开发的经验，基础扎实，编程能力强预计实习时间：三月中旬 实习时长：6个月以上",
+    "bounds": "[189,1335][954,1389]",
+    "index": 34
+  },
+  {
+    "class": "ImageView",
+    "desc": "PDF",
+    "bounds": "[215,1423][262,1470]",
+    "index": 35
+  },
+  {
+    "class": "TextView",
+    "text": "jqc简历",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[278,1410][403,1484]",
+    "index": 36
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: yangruiyi, , 大模型实习生, 本人目前已保研至南京大学软件学院，对于大模型应用开发主流技术如RAG、LangChain较熟悉，同时具有后端开发经验，全栈开发过一个系统，独立进行部署运维，不管是Linux服务器还是Docker部署都能胜任。, ,  on Jan 20",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1526][1080,1882]",
+    "index": 37
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1526][189,1715]",
+    "index": 38
+  },
+  {
+    "class": "TextView",
+    "text": "To: yangruiyi",
+    "bounds": "[189,1568][918,1621]",
+    "index": 39
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 20",
+    "bounds": "[918,1578][1038,1618]",
+    "index": 40
+  },
+  {
+    "class": "TextView",
+    "text": "大模型实习生",
+    "bounds": "[189,1629][954,1683]",
+    "index": 41
+  },
+  {
+    "class": "TextView",
+    "text": "本人目前已保研至南京大学软件学院，对于大模型应用开发主流技术如RAG、LangChain较熟悉，同时具有后端开发经验，全栈开发过一个系统，独立进行部署运维，不管是Linux服务器还是Docker部署都能胜任。",
+    "bounds": "[189,1691][954,1745]",
+    "index": 42
+  },
+  {
+    "class": "ImageView",
+    "desc": "PDF",
+    "bounds": "[215,1779][262,1826]",
+    "index": 43
+  },
+  {
+    "class": "TextView",
+    "text": "jqc简历",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[278,1766][403,1840]",
+    "index": 44
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: yangruiyi, 2 messages, 姜钦宸-大模型实习生, 本人目前已保研至南京大学软件学院，对于大模型应用开发主流技术如RAG、LangChain较熟悉，同时具有后端开发经验，全栈开发过一个系统，独立进行部署运维，不管是Linux服务器还是Docker部署都能胜任, ,  on Jan 19, labels: Inbox, ",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1882][1080,2238]",
+    "index": 45
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1882][189,2071]",
+    "index": 46
+  },
+  {
+    "class": "TextView",
+    "text": "To: yangruiyi  2",
+    "bounds": "[189,1924][926,1977]",
+    "index": 47
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 19",
+    "bounds": "[926,1934][1038,1974]",
+    "index": 48
+  },
+  {
+    "class": "TextView",
+    "text": "姜钦宸-大模型实习生",
+    "bounds": "[189,1985][954,2039]",
+    "index": 49
+  },
+  {
+    "class": "TextView",
+    "text": "本人目前已保研至南京大学软件学院，对于大模型应用开发主流技术如RAG、LangChain较熟悉，同时具有后端开发经验，全栈开发过一个系统，独立进行部署运维，不管是Linux服务器还是Docker部署都能胜任",
+    "bounds": "[189,2047][837,2101]",
+    "index": 50
+  },
+  {
+    "class": "ImageView",
+    "desc": "PDF",
+    "bounds": "[215,2135][262,2182]",
+    "index": 51
+  },
+  {
+    "class": "TextView",
+    "text": "jqc简历",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[278,2122][403,2196]",
+    "index": 52
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , To: wangziyu5, , 姜钦宸-入职时间协调, 老师您好，不好意思周末打扰了！ 我是测试开发的新实习生姜钦宸，之前计划的是下周二（12.23）入职，但是实在不好意思，学校课题组临时告知我有一个会议需要参加和pre，需要花些时间准备；而且我29号到31号学校还有两门考试需要参加。想麻烦您看看能不能把入职时间协调到元旦假期之后呢，具体时间为周二1.6。 十分感谢！, ,  on 12/20/2025",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,2238][1080,2400]",
+    "index": 53
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,2238][189,2400]",
+    "index": 54
+  },
+  {
+    "class": "TextView",
+    "text": "To: wangziyu5",
+    "bounds": "[189,2280][857,2333]",
+    "index": 55
+  },
+  {
+    "class": "TextView",
+    "text": "12/20/2025",
+    "bounds": "[857,2290][1038,2330]",
+    "index": 56
+  },
+  {
+    "class": "TextView",
+    "text": "姜钦宸-入职时间协调",
+    "bounds": "[189,2341][954,2395]",
+    "index": 57
+  },
+  {
+    "class": "LinearLayout",
+    "desc": "Sent",
+    "bounds": "[0,1881][1080,2211]",
+    "index": 58
+  },
+  {
+    "class": "Button",
+    "text": "Compose",
+    "desc": "Compose",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[662,2022][1017,2169]",
+    "index": 59
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Mail, 48 new notifications",
+    "action": [
+      "input"
+    ],
+    "bounds": "[98,2211][540,2337]",
+    "index": 60
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Meet",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[540,2211][982,2337]",
+    "index": 61
+  },
+  {
+    "class": "TextView",
+    "text": "8:50",
+    "desc": "8:50 AM",
+    "bounds": "[47,47][151,90]",
+    "index": 62
+  },
+  {
+    "class": "ImageView",
+    "desc": "Find Hub notification: ",
+    "bounds": "[151,1][209,136]",
+    "index": 63
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[209,1][267,136]",
+    "index": 64
+  },
+  {
+    "class": "ImageView",
+    "desc": "Settings notification: ",
+    "bounds": "[267,1][325,136]",
+    "index": 65
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[325,1][383,136]",
+    "index": 66
+  },
+  {
+    "class": "ImageView",
+    "desc": "Android System notification: ",
+    "bounds": "[383,1][441,136]",
+    "index": 67
+  },
+  {
+    "class": "ImageView",
+    "desc": "Wifi signal full.",
+    "bounds": "[891,48][930,87]",
+    "index": 68
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "T-Mobile, one bar.",
+    "bounds": "[930,39][969,97]",
+    "index": 69
+  },
+  {
+    "class": "LinearLayout",
+    "desc": "Battery 100 percent.",
+    "bounds": "[985,51][1005,85]",
+    "index": 70
+  }
+]

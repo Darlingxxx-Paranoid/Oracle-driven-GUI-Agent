@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that a sent confirmation appears after tapping Send (e.g., a snackbar/toast saying \"Sent\" or \"Message sent\").",
+      "target_element": "Gmail confirmation snackbar/toast",
+      "expected_value": "A visible confirmation such as \"Sent\" / \"Message sent\"",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the compose screen is no longer shown (i.e., To/Subject/Body fields are not visible).",
+      "target_element": "Compose email screen",
+      "expected_value": "Compose fields (To/Subject/Body) not visible",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

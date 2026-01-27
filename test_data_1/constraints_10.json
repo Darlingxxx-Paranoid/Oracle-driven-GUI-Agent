@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify the To field is not focused (no text cursor/caret visible inside the recipient input).",
+      "target_element": "To (recipient) field area",
+      "expected_value": "No blinking cursor/caret visible in the To field/recipient chip area.",
+      "verification_logic": "CONTAINS"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify no recipient suggestion dropdown or autocomplete list is visible below the recipient section.",
+      "target_element": "Area below the To field (recipient section)",
+      "expected_value": "No dropdown/suggestion list visible under the To field.",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

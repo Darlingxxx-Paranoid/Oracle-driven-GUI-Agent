@@ -1,0 +1,48 @@
+{
+  "user_intent_analysis": "Open Gmail on the Android device, compose a new email to 221240051@smail.nju.edu.cn, write a notification stating there is a meeting at 2026-01-27 14:00, and send it.",
+  "complexity_assessment": "MULTI_STEP_LINEAR",
+  "sub_goal_roadmap": [
+    {
+      "step_index": 1,
+      "sub_goal_description": "Launch the Gmail app from the app drawer/home screen.",
+      "expected_outcome_summary": "Gmail app is opened and inbox (or main Gmail screen) is visible.",
+      "function_category": "NAVIGATION"
+    },
+    {
+      "step_index": 2,
+      "sub_goal_description": "Start composing a new email by tapping the Compose button.",
+      "expected_outcome_summary": "A new email draft (compose window) is open and ready for input.",
+      "function_category": "INTERACTION"
+    },
+    {
+      "step_index": 3,
+      "sub_goal_description": "Enter the recipient email address: 221240051@smail.nju.edu.cn in the To field.",
+      "expected_outcome_summary": "Recipient field contains 221240051@smail.nju.edu.cn (resolved/accepted).",
+      "function_category": "FORM_FILLING"
+    },
+    {
+      "step_index": 4,
+      "sub_goal_description": "Fill in a clear subject indicating it is a meeting notification.",
+      "expected_outcome_summary": "Subject line is filled (e.g., 'Meeting notification').",
+      "function_category": "FORM_FILLING"
+    },
+    {
+      "step_index": 5,
+      "sub_goal_description": "Type the message body to notify there is a meeting at 2026-01-27 14:00.",
+      "expected_outcome_summary": "Email body contains the meeting notification with the specified time: 2026-01-27 14:00.",
+      "function_category": "FORM_FILLING"
+    },
+    {
+      "step_index": 6,
+      "sub_goal_description": "Review the composed email details (To/Subject/Body) to ensure accuracy.",
+      "expected_outcome_summary": "Draft is verified for correct recipient, subject, and time; ready to send.",
+      "function_category": "CONFIRMATION"
+    },
+    {
+      "step_index": 7,
+      "sub_goal_description": "Tap the Send button to send the email.",
+      "expected_outcome_summary": "Email is sent and Gmail shows a 'Sent' confirmation/snackbar or returns to inbox.",
+      "function_category": "CONFIRMATION"
+    }
+  ]
+}

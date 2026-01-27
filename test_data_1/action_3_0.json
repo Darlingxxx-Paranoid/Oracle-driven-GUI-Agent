@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The sub-goal is to enter the recipient address in the To field. The To input is currently empty and focused (cursor visible) in the EditText at index 9, so typing the email there will complete this step.",
+    "action_type": "type",
+    "target_element_index": 9,
+    "coordinates": [
+      571,
+      526
+    ],
+    "input_text": "221240051@smail.nju.edu.cn",
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.9
+  }
+]

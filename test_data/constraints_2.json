@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the new email compose draft window is open (should show fields like 'To', 'Subject', and message body, or a compose header with send icon).",
+      "target_element": "Compose email screen",
+      "expected_value": "Compose draft screen with 'To' field visible",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the inbox list view is not the primary view anymore (message list should be replaced by compose UI).",
+      "target_element": "Inbox message list",
+      "expected_value": "Inbox message list not visible",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

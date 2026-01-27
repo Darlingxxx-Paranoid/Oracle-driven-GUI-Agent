@@ -1,9 +1,16 @@
 import xml.etree.ElementTree as ET
 
-def parse_and_prune_xml(xml_content):
+import json
+import os
+
+def parse_and_prune_xml(xml_content, dump_path=None):
     """
     将原始 XML 转换为精简的、LLM 易读的格式。
     只保留：可点击、可输入、可滚动，或包含重要文本的节点。
+    
+    Args:
+        xml_content (str): XML content string.
+        dump_path (str, optional): Path to save the pruned JSON output.
     """
     try:
         root = ET.fromstring(xml_content)
@@ -54,5 +61,17 @@ def parse_and_prune_xml(xml_content):
             # 可以在这里把 bounds 加回去，或者生成一个 ID 给 SoM (Set-of-Mark)
             element_info["bounds"] = bounds 
             elements_list.append(element_info)
+
+    # Adding index to each element
+    for idx, element in enumerate(elements_list):
+        element["index"] = idx
+
+    if dump_path:
+        # Ensure directory exists
+        folder = os.path.dirname(dump_path)
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        with open(dump_path, "w", encoding="utf-8") as f:
+            json.dump(elements_list, f, indent=2, ensure_ascii=False)
 
     return elements_list

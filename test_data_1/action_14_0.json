@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The subject is already visible and currently contains \"Meeting on 2026-01-27 14:00\", but the sub-goal asks for a clear meeting-notification subject (e.g., \"Meeting notification\"). To edit the subject, tap the subject EditText field (index 13) to place focus there before typing the new subject text.",
+    "action_type": "click",
+    "target_element_index": 13,
+    "coordinates": [
+      540,
+      677
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.82
+  }
+]

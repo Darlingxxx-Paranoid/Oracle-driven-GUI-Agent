@@ -20,5 +20,5 @@ class OracleConstraint(BaseModel):
     expected_value: str = Field(..., description="The expected text string (for CONTENT_CHECK) or visual state description (for VISUAL_CHECK).")
     verification_logic: VerificationLogic = Field(..., description="The logic used to compare the actual state with the expected value.")
 
-class RuntimeConstraints(BaseModel):
+class Constraints(BaseModel):
     constraints: List[OracleConstraint] = Field(..., description="A list of specific constraints to verify the sub-goal completion.")

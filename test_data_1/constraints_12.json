@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the Subject field is visible in the Gmail compose form.",
+      "target_element": "Subject field",
+      "expected_value": "Subject label/field is displayed below the To recipient row.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify that the Subject field label text is present on screen.",
+      "target_element": "Subject label",
+      "expected_value": "Subject",
+      "verification_logic": "EXACT_MATCH"
+    }
+  ]
+}

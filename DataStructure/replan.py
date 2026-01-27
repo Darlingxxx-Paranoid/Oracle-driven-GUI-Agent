@@ -31,7 +31,13 @@ class RePlanResponse(BaseModel):
     
     # 链式思维，解释为什么归为此类
     reasoning: str = Field(..., description="Deep analysis: Compare the last action's expected outcome vs the actual current screenshot.")
-    
+    forbidden_guidance: str = Field(
+        ..., 
+        description="A STRICT negative constraint for the Executor. "
+                    "Must explicitly state what actions or areas are BANNED based on the failure. "
+                    "Format: Start with 'DO NOT'. Example: 'DO NOT click the top toolbar (y<300). DO NOT use SCROLL.'"
+    )
+
     decision: RePlanDecision = Field(..., description="Strategic adjustment.")
     
     revised_plan: Optional[List[SubGoalStep]] = Field(None, description="New plan if applicable.")

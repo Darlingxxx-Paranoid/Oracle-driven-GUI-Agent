@@ -1,0 +1,58 @@
+[
+  {
+    "reasoning": "The subject field is not visible yet and the recipient dropdown/focus appears active in the To area. Per override instructions, press Android BACK once to dismiss the recipient dropdown/focus before attempting to reveal and fill the Subject field.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.82
+  },
+  {
+    "reasoning": "Subject field isn’t visible yet and the To field currently has focus. Per override instructions, first defocus by tapping a blank white area (not in the To/recipient area) so we can then swipe up to reveal Subject. I’ll tap the large blank white area below the recipient section.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      980
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  },
+  {
+    "reasoning": "Subject field is not visible yet and the cursor/focus is currently in the To (recipient) EditText (index 9), showing the recipient suggestion dropdown area below. Per override instructions, first dismiss the recipient dropdown/focus by pressing Android BACK once (and not again), so we can then tap toolbar whitespace and swipe up from blank area to reveal the Subject field.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.86
+  },
+  {
+    "reasoning": "The To field is still focused and the recipient suggestion/dropdown area is visible (RecyclerView under To). Per override instructions, press Android BACK once to dismiss the recipient dropdown/focus before attempting to reveal the Subject field.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.92
+  },
+  {
+    "reasoning": "Subject field isn’t visible yet; per override we must defocus the To/recipient area by tapping top toolbar whitespace (near icons, not the To field) before swiping up from a blank area to reveal Subject. I’ll tap the empty space in the top toolbar between the icons to remove focus without interacting with the recipient area.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      220
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.6
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The current screen shows the From/To fields only; the Subject field is not visible, so the sub-goal (fill subject) is not yet completed. I will scroll down within the compose ScrollView to reveal the Subject input field so we can type a clear meeting-notification subject.",
+    "action_type": "scroll",
+    "target_element_index": 5,
+    "coordinates": [
+      540,
+      1320
+    ],
+    "input_text": null,
+    "scroll_direction": "down",
+    "key_name": null,
+    "confidence": 0.74
+  }
+]

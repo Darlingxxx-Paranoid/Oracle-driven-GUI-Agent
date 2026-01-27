@@ -1,0 +1,12 @@
+[
+  {
+    "reasoning": "The subject field is not visible yet and the recipient dropdown/focus appears active in the To area. Per override instructions, press Android BACK once to dismiss the recipient dropdown/focus before attempting to reveal and fill the Subject field.",
+    "action_type": "key_event",
+    "target_element_index": null,
+    "coordinates": null,
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": "BACK",
+    "confidence": 0.82
+  }
+]

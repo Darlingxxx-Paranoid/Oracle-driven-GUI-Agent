@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the Gmail inbox/main mail view is visible (Gmail app opened).",
+      "target_element": "Gmail app main view",
+      "expected_value": "Gmail main screen showing inbox message list and/or Compose button, with Gmail header/search bar.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify that the home screen app grid (with Gmail icon) is not visible anymore.",
+      "target_element": "Home screen app grid",
+      "expected_value": "Home screen icons/grid not shown (e.g., Play Store, Gmail, Photos, YouTube icons not visible).",
+      "verification_logic": "IS_NOT_VISIBLE"
+    }
+  ]
+}

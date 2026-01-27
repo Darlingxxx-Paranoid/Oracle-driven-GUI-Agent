@@ -1,8 +1,10 @@
+import logging
 from typing import Dict, Any, Union
 import os
 import time
 import subprocess
 import uiautomator2 as u2
+import logging
 
 from DataStructure.action import GUIAction 
 
@@ -13,7 +15,7 @@ class AndroidDevice():
     """
     def __init__(self, device_serial: str = None):
         # connect to device
-        print(f"Connecting to device {device_serial if device_serial else 'USB'}...")
+        logging.info(f"Connecting to device {device_serial if device_serial else 'USB'}...")
         self.d = u2.connect(device_serial)
         
         # 1. 获取屏幕尺寸 (用于 Scroll 计算和坐标边界检查)
@@ -22,51 +24,26 @@ class AndroidDevice():
         # 2. 开启 FastInput 输入法 (提高输入速度和兼容性)
         self.d.set_fastinput_ime(True)
         
-        print(f"Device Connected: {self.width}x{self.height}")
+        logging.info(f"Device Connected: {self.width}x{self.height}")
         
-    def snapshot(self) -> str:
+    def snapshot(self, local_path: str):
         """
-        Capture screenshot via ADB and pull to local data directory.
+        Capture screenshot via u2 and save to local_path.
         """
-        # Ensure data directory exists
-        data_dir = os.path.join(os.getcwd(), 'data')
-        os.makedirs(data_dir, exist_ok=True)
+        # 确保目标文件的父文件夹存在，防止路径报错
+        folder = os.path.dirname(local_path)
+        if folder:
+            os.makedirs(folder, exist_ok=True)
         
-        timestamp = int(time.time())
-        local_filename = f"{timestamp}.png"
-        local_path = os.path.join(data_dir, local_filename)
-        remote_path = "/sdcard/screenshot.png"
+        # 使用 uiautomator2 (u2) 直接截图并保存到指定路径
+        # 这里的 self.d 需要是你初始化好的 u2 设备对象
+        self.d.screenshot(local_path)
+        logging.info(f"Screenshot saved to {local_path}")
+
+        return
         
-        # 1. Capture screenshot to device storage
-        # (注: u2.screenshot(local_path) 其实更快，但保留你的 adb 实现)
-        cmd_cap = f"adb shell screencap -p {remote_path}"
-        subprocess.run(cmd_cap, shell=True, check=True)
-        
-        # 2. Pull screenshot to local
-        cmd_pull = f"adb pull {remote_path} {local_path}"
-        subprocess.run(cmd_pull, shell=True, check=True)
-        
-        return local_path
-        
-    def dump_hierarchy(self) -> str:
-        """
-        Get existing UI hierarchy using uiautomator2 and save to local data directory.
-        """
-        # Ensure data directory exists
-        data_dir = os.path.join(os.getcwd(), 'data')
-        os.makedirs(data_dir, exist_ok=True)
-        
-        timestamp = int(time.time())
-        local_filename = f"{timestamp}.xml"
-        local_path = os.path.join(data_dir, local_filename)
-        
-        # 获取 hierarchy 字符串
-        xml_content = self.d.dump_hierarchy()
-        
-        with open(local_path, "w", encoding="utf-8") as f:
-            f.write(xml_content)
-            
-        return local_path
+    def dump_hierarchy(self)->str:
+        return self.d.dump_hierarchy()  
         
     def execute(self, action_obj: GUIAction) -> bool:
         """
@@ -78,8 +55,8 @@ class AndroidDevice():
             act_type = getattr(action_obj, "action_type", None) or action_obj.get("action_type")
             reasoning = getattr(action_obj, "reasoning", "") or action_obj.get("reasoning", "")
             
-            print(f"\n[Device] 执行动作: {act_type}")
-            print(f"[Device] 推理: {reasoning}")
+            logging.info(f"\n[Device] 执行动作: {act_type}")
+            logging.info(f"[Device] 推理: {reasoning}")
 
             # 提取坐标并做边界检查
             coords = getattr(action_obj, "coordinates", None) or action_obj.get("coordinates")
@@ -122,10 +99,11 @@ class AndroidDevice():
 
             # 动作后的缓冲，等待 UI 刷新
             time.sleep(0.5)
+            logging.info(f"action {act_type} executed successfully.")
             return True
 
         except Exception as e:
-            print(f"❌ [Device Error] Execute failed: {e}")
+            logging.error(f"❌ [Device Error] Execute failed: {e}")
             return False
 
     # --- 私有辅助方法 ---

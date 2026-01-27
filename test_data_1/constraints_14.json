@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify the Subject field is visible (the subject line appears between the To field and the email body area).",
+      "target_element": "Subject line area",
+      "expected_value": "A subject line is visible below the To field.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the Subject field contains a clear meeting notification subject including the date and time.",
+      "target_element": "Subject input field",
+      "expected_value": "Meeting on 2026-01-27 14:00",
+      "verification_logic": "EXACT_MATCH"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "reasoning": "The sub-goal is to enter a subject. The Subject field is currently empty and visible as an EditText labeled 'Subject' (index 13). Tapping it will place the cursor so we can type the meeting subject next.",
+    "action_type": "click",
+    "target_element_index": 13,
+    "coordinates": [
+      540,
+      677
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.92
+  },
+  {
+    "reasoning": "The sub-goal is to fill the email subject. The Subject EditText is visible (index 13) and currently empty (shows placeholder 'Subject'), so I will enter a clear subject line into that field.",
+    "action_type": "type",
+    "target_element_index": 13,
+    "coordinates": [
+      540,
+      677
+    ],
+    "input_text": "Meeting on 2026-01-27 14:00",
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.9
+  }
+]

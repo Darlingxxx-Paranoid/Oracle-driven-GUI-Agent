@@ -1,0 +1,194 @@
+[
+  {
+    "class": "ImageButton",
+    "desc": "Navigate up",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,146][147,293]",
+    "index": 0
+  },
+  {
+    "class": "Button",
+    "desc": "Help me write",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[573,156][700,282]",
+    "index": 1
+  },
+  {
+    "class": "Button",
+    "desc": "Attach",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[700,156][827,282]",
+    "index": 2
+  },
+  {
+    "class": "Button",
+    "desc": "Send",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[827,156][954,282]",
+    "index": 3
+  },
+  {
+    "class": "ImageView",
+    "desc": "More options",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,156][1080,282]",
+    "index": 4
+  },
+  {
+    "class": "ScrollView",
+    "action": [
+      "input"
+    ],
+    "bounds": "[0,304][1080,2337]",
+    "index": 5
+  },
+  {
+    "class": "TextView",
+    "text": "From",
+    "desc": "From",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,304][189,451]",
+    "index": 6
+  },
+  {
+    "class": "TextView",
+    "text": "qinchenjiang17@gmail.com",
+    "bounds": "[189,345][1080,409]",
+    "index": 7
+  },
+  {
+    "class": "ViewGroup",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,463][1080,589]",
+    "index": 8
+  },
+  {
+    "class": "EditText",
+    "text": "221240051@smail.nju.edu.cn",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[189,463][954,589]",
+    "index": 9
+  },
+  {
+    "class": "RecyclerView",
+    "action": [
+      "input"
+    ],
+    "bounds": "[0,589][1080,2326]",
+    "index": 10
+  },
+  {
+    "class": "RelativeLayout",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,589][1080,746]",
+    "index": 11
+  },
+  {
+    "class": "TextView",
+    "text": "Add recipient",
+    "bounds": "[189,611][445,675]",
+    "index": 12
+  },
+  {
+    "class": "TextView",
+    "text": "221240051@smail.nju.edu.cn",
+    "bounds": "[189,675][611,724]",
+    "index": 13
+  },
+  {
+    "class": "TextView",
+    "text": "To",
+    "bounds": "[0,452][109,2337]",
+    "index": 14
+  },
+  {
+    "class": "ImageView",
+    "desc": "Add Cc/Bcc",
+    "action": [
+      "click"
+    ],
+    "bounds": "[933,452][1080,599]",
+    "index": 15
+  },
+  {
+    "class": "TextView",
+    "text": "8:41",
+    "desc": "8:41 AM",
+    "bounds": "[47,47][151,90]",
+    "index": 16
+  },
+  {
+    "class": "ImageView",
+    "desc": "Find Hub notification: ",
+    "bounds": "[151,1][209,136]",
+    "index": 17
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[209,1][267,136]",
+    "index": 18
+  },
+  {
+    "class": "ImageView",
+    "desc": "Settings notification: ",
+    "bounds": "[267,1][325,136]",
+    "index": 19
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[325,1][383,136]",
+    "index": 20
+  },
+  {
+    "class": "ImageView",
+    "desc": "Android System notification: ",
+    "bounds": "[383,1][441,136]",
+    "index": 21
+  },
+  {
+    "class": "ImageView",
+    "desc": "Wifi signal full.",
+    "bounds": "[891,48][930,87]",
+    "index": 22
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "T-Mobile, one bar.",
+    "bounds": "[930,39][969,97]",
+    "index": 23
+  },
+  {
+    "class": "LinearLayout",
+    "desc": "Battery 100 percent.",
+    "bounds": "[985,51][1005,85]",
+    "index": 24
+  }
+]

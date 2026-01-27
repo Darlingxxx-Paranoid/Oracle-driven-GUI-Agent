@@ -1,0 +1,18 @@
+{
+  "constraints": [
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Verify the Subject field is visible on the compose screen.",
+      "target_element": "Subject input field (compose email screen)",
+      "expected_value": "Subject input field is present/visible.",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the Subject field contains a clear meeting notification subject.",
+      "target_element": "Subject input field (compose email screen)",
+      "expected_value": "Meeting",
+      "verification_logic": "CONTAINS"
+    }
+  ]
+}

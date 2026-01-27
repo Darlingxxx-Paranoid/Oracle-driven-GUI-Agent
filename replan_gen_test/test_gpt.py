@@ -1,121 +1,112 @@
 from LLMService.client_factory import LLMService
 from LLMService.types import LLMRequest
 from utils.utils import encode_image_to_url
-from DataStructure.replan import RePlanResponse
+from DataStructure.replan import RePlanResponse, RePlanDecision 
 import json
-import os
 
-def main():
-    llm_service = LLMService()
+def replan_gen(task, llm, cur_goal, action_history, dump_tree, shot_path):
     
-    # --- 1. 上下文构建 ---
-    global_task = "Send a email to 221240051@smail.nju.edu.cn to notice the meeting at 2026-01-17 14:00 using Gmail"
-    
-    # 当前卡住的子目标
-    failed_sub_goal = {
-        "sub_goal_description": "Fill in a clear subject indicating a meeting notice.",
-        "expected_outcome_summary": "Email subject is filled.",
-        "function_category": "FORM_FILLING"
-    }
-    
-    action_history = []
-    action_path = os.path.join(os.getcwd(), "data", "action.json")
-    if os.path.exists(action_path):
-        with open(action_path, "r", encoding="utf-8") as f:
-            action_history = json.load(f)
-    else:
-        print("Warning: No action history found. Simulating empty history.")
-
-    # UI 状态
-    xml_path = "data/3.json"
-    with open(xml_path, 'r') as f:
-        ui_elements = json.load(f)
-
-    # 截图
-    image_path = os.path.join(os.getcwd(), "data", "3.png")
-    image_url = encode_image_to_url(image_path)
+    image_url = encode_image_to_url(shot_path)
 
     # --- 2. Prompt 设计 (Planner 视角) ---
     
     system_prompt = """
     You are the **Strategic Planner & Debugger** for a GUI Agent.
-    The Execution Layer has failed or stagnated. Your job is to perform a **Root Cause Analysis** and generate a fix.
+    The Execution Layer has failed. Your job is to perform a Root Cause Analysis and generate a fix.
 
-    ### DIAGNOSIS PROTOCOL (How to analyze the failure):
+    ### DIAGNOSIS PROTOCOL:
+
+    1. **Analyze State Change**: Compare the last actions in history with the current screenshot.
+    2. **Classify the Failure**:
+
+    **Type A: EXECUTION_STUCK (Phantom Click / Ineffective Action)**
+    - Symptom: The agent is trying to perform the action, but the screen isn't changing (e.g., clicking a non-interactive coordinate, scrolling a locked view).
+    - Fix: **CHANGE_APPROACH**. We need to force the agent to stop repeating the same ineffective action.
     
-    Step 1: **Analyze State Change (History vs Current)**
-    - Look at the last 3 actions in `Execution History`.
-    - Compare them with the `Current Perception` (Screenshot/UI).
-    - **Critical Question:** Did the screen change as expected after the last action?
-    
-    Step 2: **Classify the Failure (Identify the Archetype)**
-    
-    **Type A: The "View Obstruction" (VIEW_OBSTRUCTED)**
-    - *Symptom:* The agent is trying to Reach/Scroll to a target, but fails repeatedly.
-    - *Visual Cue:* There is an overlay, a popup, a keyboard, or a **temporary list** (like suggestions/dropdowns) occupying screen space.
-    - *Generalized Fix:* The plan implies interacting with the layer *behind* the obstruction. You must first **Dismiss** or **Resolve** the obstruction (e.g., Select an item, Click Close, Tap Outside).
-    
-    **Type B: The "Phantom Action" (NO_STATE_CHANGE)**
-    - *Symptom:* The agent clicked/scrolled, but the screenshot is identical to the previous step.
-    - *Generalized Fix:* The element might be non-interactive or the coordinates were slightly off. Do not repeat the same action. **Change Approach** (e.g., Use Search instead of Scroll, click the parent container).
-    
-    **Type C: The "Context Mismatch" (CONTEXT_MISMATCH)**
-    - *Symptom:* The sub-goal (e.g., "Click Save") is impossible because the "Save" button doesn't exist on this page.
-    - *Generalized Fix:* We are missing steps. **Insert Prerequisite** (e.g., "Navigate to Settings first").
-    
-    ### INSTRUCTION FOR RE-PLANNING:
-    
-    1. **Do not trust the current plan.** If it failed twice, it's wrong.
-    2. **Focus on the Blocker.** If something is covering the work area, dealing with that "covering element" is your new Priority #1.
-    3. **Actionability.** The new sub-goals must be atomic and immediately executable on the *Current* screen.
+    **Type B: STATE_OBSTRUCTED (Popup / Keyboard / Wrong Page)**
+    - Symptom: The target is covered, or the agent is on the wrong page/tab.
+    - Fix: **INSERT_PREREQUISITE**. We need to clean up the UI state before the original goal is possible.
+
+    **Type C: GOAL_AMBIGUOUS**
+    - Symptom: The goal "Fill Form" is too complex to be done in one step.
+    - Fix: **SPLIT_SUBGOAL**. Break it down.
+
+    ### OUTPUT RULES (CRITICAL):
+
+    **CASE 1: If decision is 'CHANGE_APPROACH'**
+    - **Objective**: The current sub-goal is correct, but the execution method was wrong.
+    - **`forbidden_guidance`**: MANDATORY. You must generate a **STRICT NEGATIVE CONSTRAINT**.
+    - Format: Must start with **"DO NOT"**.
+    - Content: Ban the specific coordinate area or action type that failed.
+    - *Good*: "DO NOT click the top toolbar area (y < 200) again. DO NOT use SCROLL."
+    - *Bad*: "Try clicking the button." (This is advice, not a ban)
+    - **`revised_plan`**: MUST be an empty list [].
+
+    **CASE 2: If decision is 'INSERT_PREREQUISITE' or 'SPLIT_SUBGOAL'**
+    - **Objective**: The current sub-goal cannot be executed yet.
+    - **`revised_plan`**: MANDATORY. Provide the missing preparatory steps.
+    - **DO NOT** include the original failing goal. The system will auto-retry it later.
+    - Example: If failing to type because keyboard is covering input -> Plan: `[{"sub_goal_description": "Hide keyboard"}]`.
+    - **`forbidden_guidance`**: Leave NULL. (New goals don't need old bans).
+
+    **CASE 3: If decision is 'MARK_IMPOSSIBLE'**
+    - Give up on this sub-goal entirely.
     """
-    
+
     user_prompt = f"""
     [Global Context]
-    User Task: "{global_task}"
-    
+    User Task: "{task}"
+
     [Problematic Sub-goal]
-    The agent got stuck trying to achieve: 
-    {json.dumps(failed_sub_goal, indent=2)}
-    
+    The agent got stuck trying to: 
+    {json.dumps(cur_goal, indent=2)}
+
     [Execution Evidence]
-    The agent performed these actions but FAILED to progress:
-    {json.dumps(action_history, indent=2)}
-    
-    [Current Perception]
-    1. UI Layout (Snippet): {json.dumps(ui_elements, indent=2)[:2000]}... (truncated for brevity)
-    2. Screenshot: Attached.
-    
+    History: {json.dumps(action_history, indent=2)}
+
+    [Visual Evidence]
+    Screenshot: Attached. 
+    (Analyze the screenshot: Does the UI state match the goal? Are there obstructions like popups/keyboards? Did the previous actions cause any visual change?)
+
     [Instruction]
-    Analyze why the history shows failure. 
-    output a strictly structured JSON re-plan decision.
+    Provide the diagnosis and the structured RePlanResponse.
+    1. Determine the `failure_archetype` based on the Evidence.
+    2. Choose the strategy (`decision`).
+    3. If `CHANGE_APPROACH`: Write a strict `forbidden_guidance` ("DO NOT...").
+    4. If `INSERT_PREREQUISITE`: Write the `revised_plan`.
     """
 
     request = LLMRequest(
         system=system_prompt,
         user=user_prompt,
         images=[image_url],
-        response_format=RePlanResponse  # 这里的格式非常关键
+        response_format=RePlanResponse 
     )
 
-    print("Thinking (Re-planning)...")
-    response = llm_service.vision.generate(request)
+    response = llm.vision.generate(request)
     
     try:
-        result = response.raw.choices[0].message.parsed
+        result: RePlanResponse = response.raw.choices[0].message.parsed
     except AttributeError:
         print(f"Error parsing response: {response}")
-        return
+        return None
 
-    # --- 3. 结果处理与保存 ---
-    print(f"\n--- Re-Plan Result ---")
+    # --- 3. 后处理逻辑 (Double-Check) ---
+    # 即使 Prompt 说了，LLM 偶尔也会犯错，我们在代码层强制兜底
     
-    
-    # 保存 Re-plan 结果
-    output_file = "data/replan_result.json"
-    with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(result.model_dump(), f, indent=2, ensure_ascii=False)
-    print(f"\nSaved to {output_file}")
+    if result.decision == RePlanDecision.CHANGE_APPROACH:
+        # 规则：CHANGE_APPROACH 不允许生成 revised_plan
+        result.revised_plan = []
+        
+    elif result.decision == RePlanDecision.INSERT_PREREQUISITE:
+        # 规则：不需要包含当前的 goal
+        # 简单的启发式检查：如果 LLM 还是把当前目标加到了末尾，我们可以尝试移除它
+        # (这里假设 cur_goal 是字典，我们对比 description)
+        if result.revised_plan:
+            last_step = result.revised_plan[-1]
+            # 如果生成的最后一步描述和当前失败的目标描述过于相似，可以移除（可选）
+            # 这里为了安全起见，主要依赖 Prompt 的约束，不做激进的自动删除，
+            # 除非你有明确的语义相似度计算工具。
+            pass
 
-if __name__ == "__main__":
-    main()
+    return result

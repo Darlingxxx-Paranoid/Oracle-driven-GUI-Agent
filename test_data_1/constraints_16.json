@@ -1,0 +1,46 @@
+{
+  "constraints": [
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the recipient email address in the To field matches the intended recipient.",
+      "target_element": "To field (recipient chip)",
+      "expected_value": "221240051@smail.nju.edu.cn",
+      "verification_logic": "EXACT_MATCH"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the email subject includes the meeting time.",
+      "target_element": "Subject line",
+      "expected_value": "2026-01-27 14:00",
+      "verification_logic": "CONTAINS"
+    },
+    {
+      "check_type": "CONTENT_CHECK",
+      "description": "Verify the email body includes the meeting time.",
+      "target_element": "Email body text",
+      "expected_value": "2026-01-27 14:00",
+      "verification_logic": "CONTAINS"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Confirm the To field (recipient) is visible on the compose screen.",
+      "target_element": "To field area",
+      "expected_value": "To field showing recipient chip is visible",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Confirm the subject line is visible on the compose screen.",
+      "target_element": "Subject line area",
+      "expected_value": "Subject line text is visible",
+      "verification_logic": "IS_VISIBLE"
+    },
+    {
+      "check_type": "VISUAL_CHECK",
+      "description": "Confirm the email body text is visible on the compose screen.",
+      "target_element": "Email body area",
+      "expected_value": "Email body content is visible",
+      "verification_logic": "IS_VISIBLE"
+    }
+  ]
+}

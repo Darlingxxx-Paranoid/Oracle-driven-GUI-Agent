@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "The sub-goal is to type the email body. The body field is currently empty and labeled 'Compose email' (EditText). I will click that field (index 15) to focus it so we can enter the meeting notification text.",
+    "action_type": "click",
+    "target_element_index": 15,
+    "coordinates": [
+      540,
+      824
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.9
+  }
+]

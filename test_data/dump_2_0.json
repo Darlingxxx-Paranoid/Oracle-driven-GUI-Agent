@@ -1,0 +1,547 @@
+[
+  {
+    "class": "TextView",
+    "text": "2:06",
+    "desc": "2:06 AM",
+    "bounds": "[47,47][151,90]",
+    "index": 0
+  },
+  {
+    "class": "ImageView",
+    "desc": "Find Hub notification: ",
+    "bounds": "[151,1][209,136]",
+    "index": 1
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[209,1][267,136]",
+    "index": 2
+  },
+  {
+    "class": "ImageView",
+    "desc": "Settings notification: ",
+    "bounds": "[267,1][325,136]",
+    "index": 3
+  },
+  {
+    "class": "ImageView",
+    "desc": "Security & privacy notification: ",
+    "bounds": "[325,1][383,136]",
+    "index": 4
+  },
+  {
+    "class": "ImageView",
+    "desc": "Android System notification: ",
+    "bounds": "[383,1][441,136]",
+    "index": 5
+  },
+  {
+    "class": "ImageView",
+    "desc": "Wifi signal full.",
+    "bounds": "[891,48][930,87]",
+    "index": 6
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "T-Mobile, signal full.",
+    "bounds": "[930,39][969,97]",
+    "index": 7
+  },
+  {
+    "class": "LinearLayout",
+    "desc": "Battery 100 percent.",
+    "bounds": "[985,51][1005,85]",
+    "index": 8
+  },
+  {
+    "class": "ScrollView",
+    "action": [
+      "scroll"
+    ],
+    "bounds": "[0,0][1080,2400]",
+    "index": 9
+  },
+  {
+    "class": "EditText",
+    "text": "Search in mail",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[42,157][932,304]",
+    "index": 10
+  },
+  {
+    "class": "ImageButton",
+    "desc": "Open navigation drawer",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[53,167][179,293]",
+    "index": 11
+  },
+  {
+    "class": "TextView",
+    "text": "Search in mail",
+    "bounds": "[179,199][441,261]",
+    "index": 12
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Signed in as Qinchen Jiang qinchenjiang17@gmail.com\nGoogle One account.\nAccount and settings.",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[798,167][932,293]",
+    "index": 13
+  },
+  {
+    "class": "ImageView",
+    "desc": "Gemini",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[942,167][1069,294]",
+    "index": 14
+  },
+  {
+    "class": "RecyclerView",
+    "action": [
+      "scroll",
+      "input"
+    ],
+    "bounds": "[0,189][1080,2400]",
+    "index": 15
+  },
+  {
+    "class": "TextView",
+    "text": "Primary",
+    "bounds": "[42,336][161,441]",
+    "index": 16
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , 沈丹凤, 4 messages, 姜钦宸-GUI Agent实习生, , 16:00-17:00可以 ，稍后我发腾讯会议哈 发件人: Qinchen Jiang <qinchenjiang17@gmail.com> 发送时间: 2026年1月26日 21:53 收件人: 沈丹凤 <shendanfeng@vivo.com> 主题: Re: 姜钦宸-GUI Agent实习生 hi，丹凤，可以稍早一点或者稍晚一点吗？ 1. 1/27 16:00-17:, , ,  at 1:43 AM",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,441][1080,805]",
+    "index": 17
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,441][189,630]",
+    "index": 18
+  },
+  {
+    "class": "TextView",
+    "text": "me, 沈丹凤  4",
+    "bounds": "[189,483][905,544]",
+    "index": 19
+  },
+  {
+    "class": "TextView",
+    "text": "1:43 AM",
+    "bounds": "[905,501][1038,541]",
+    "index": 20
+  },
+  {
+    "class": "TextView",
+    "text": "姜钦宸-GUI Agent实习生",
+    "bounds": "[189,552][954,606]",
+    "index": 21
+  },
+  {
+    "class": "TextView",
+    "text": "16:00-17:00可以 ，稍后我发腾讯会议哈 发件人: Qinchen Jiang <qinchenjiang17@gmail.com> 发送时间: 2026年1月26日 21:53 收件人: 沈丹凤 <shendanfeng@vivo.com> 主题: Re: 姜钦宸-GUI Agent实习生 hi，丹凤，可以稍早一点或者稍晚一点吗？ 1. 1/27 16:00-17:",
+    "bounds": "[189,614][954,668]",
+    "index": 22
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,584][1080,668]",
+    "index": 23
+  },
+  {
+    "class": "ImageView",
+    "desc": "PDF",
+    "bounds": "[215,702][262,749]",
+    "index": 24
+  },
+  {
+    "class": "TextView",
+    "text": "jqc简历",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[278,689][403,763]",
+    "index": 25
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , 智联招聘, , Java【Java工程师（全国有岗）】职位上新了，点击投递，锁定面试机会！, , 专属职位推荐 Java工程师（全国有岗） 1.1万-2万 思特奇 已上市 1000-9999人 无经验 成都-双流区 薛女士 · HR 立即投递 Java软件开发工程师，应届生也可培养 1.5万-3万 外企德科数字技术有限公司 10000人以上 无经验 成都-郫都区 欧女士 · 招聘经理 立即投递 c/c++ 1.5万-2万 软通动力信息技术(集团)股份有限公司 已上市 10000人以上 不限 成都, , ,  at 1:35 AM",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,805][1080,1074]",
+    "index": 26
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,805][189,994]",
+    "index": 27
+  },
+  {
+    "class": "TextView",
+    "text": "智联招聘",
+    "bounds": "[189,847][906,908]",
+    "index": 28
+  },
+  {
+    "class": "TextView",
+    "text": "1:35 AM",
+    "bounds": "[906,865][1038,905]",
+    "index": 29
+  },
+  {
+    "class": "TextView",
+    "text": "Java【Java工程师（全国有岗）】职位上新了，点击投递，锁定面试机会！",
+    "bounds": "[189,916][954,970]",
+    "index": 30
+  },
+  {
+    "class": "TextView",
+    "text": "专属职位推荐 Java工程师（全国有岗） 1.1万-2万 思特奇 已上市 1000-9999人 无经验 成都-双流区 薛女士 · HR 立即投递 Java软件开发工程师，应届生也可培养 1.5万-3万 外企德科数字技术有限公司 10000人以上 无经验 成都-郫都区 欧女士 · 招聘经理 立即投递 c/c++ 1.5万-2万 软通动力信息技术(集团)股份有限公司 已上市 10000人以上 不限 成都",
+    "bounds": "[189,978][954,1032]",
+    "index": 31
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,948][1080,1032]",
+    "index": 32
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , Qoder, , Qoder JetBrains v0.9.1: @database Context, Slash Commands & PlantUML, , No more copy-pasting schemas to your AI. Reference databases directly in chat. What's new in Qoder JetBrains Plugin v0.9.1 Hi Qinchen Jiang, Qoder Jetbrains Plugin v0.9.1 is now available. This, , ,  on Jan 24",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1074][1080,1321]",
+    "index": 33
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1074][189,1263]",
+    "index": 34
+  },
+  {
+    "class": "TextView",
+    "text": "Qoder",
+    "bounds": "[189,1116][920,1169]",
+    "index": 35
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 24",
+    "bounds": "[920,1126][1038,1166]",
+    "index": 36
+  },
+  {
+    "class": "TextView",
+    "text": "Qoder JetBrains v0.9.1: @database Context, Slash Commands & PlantUML",
+    "bounds": "[189,1177][954,1224]",
+    "index": 37
+  },
+  {
+    "class": "TextView",
+    "text": "No more copy-pasting schemas to your AI. Reference databases directly in chat. What's new in Qoder JetBrains Plugin v0.9.1 Hi Qinchen Jiang, Qoder Jetbrains Plugin v0.9.1 is now available. This",
+    "bounds": "[189,1232][954,1279]",
+    "index": 38
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,1195][1080,1279]",
+    "index": 39
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , 智联招聘, , 你有一份热门技术研发实习生实习岗位投递邀请，待查收>>, , 技术研发实习生 3.3千-4.4千 四川省数字证书认证管理中心有限公司 未融资 100-299人 无经验 成都-双流区 四川CA · 人力专员 立即投递 后端开发实习生 2.6千-3.9千 清华四川能源互联网研究院 未融资 100-299人 无经验 成都-新都区 黎女士 · hr 立即投递 Python开发实习生 1.7千-3.3千 四川国路安数据技术有限公司 不需要融资 20-99人 无经验 成都, , ,  on Jan 23",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1321][1080,1590]",
+    "index": 40
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1321][189,1510]",
+    "index": 41
+  },
+  {
+    "class": "TextView",
+    "text": "智联招聘",
+    "bounds": "[189,1363][922,1424]",
+    "index": 42
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 23",
+    "bounds": "[922,1381][1038,1421]",
+    "index": 43
+  },
+  {
+    "class": "TextView",
+    "text": "你有一份热门技术研发实习生实习岗位投递邀请，待查收>>",
+    "bounds": "[189,1432][954,1486]",
+    "index": 44
+  },
+  {
+    "class": "TextView",
+    "text": "技术研发实习生 3.3千-4.4千 四川省数字证书认证管理中心有限公司 未融资 100-299人 无经验 成都-双流区 四川CA · 人力专员 立即投递 后端开发实习生 2.6千-3.9千 清华四川能源互联网研究院 未融资 100-299人 无经验 成都-新都区 黎女士 · hr 立即投递 Python开发实习生 1.7千-3.3千 四川国路安数据技术有限公司 不需要融资 20-99人 无经验 成都",
+    "bounds": "[189,1494][954,1548]",
+    "index": 45
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,1464][1080,1548]",
+    "index": 46
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , Qoder, , Qoder v0.3.1: Multi-Agent Parallel, Voice Input & Custom Extensions, , Run multiple agents at once, talk to your code, and build your own workflows. What's New in Qoder 0.3.1 Hi Qinchen Jiang, Qoder 0.3.1 is now available. This release brings multi-tasking to a new, , ,  on Jan 22",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1590][1080,1837]",
+    "index": 47
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1590][189,1779]",
+    "index": 48
+  },
+  {
+    "class": "TextView",
+    "text": "Qoder",
+    "bounds": "[189,1632][922,1685]",
+    "index": 49
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 22",
+    "bounds": "[922,1642][1038,1682]",
+    "index": 50
+  },
+  {
+    "class": "TextView",
+    "text": "Qoder v0.3.1: Multi-Agent Parallel, Voice Input & Custom Extensions",
+    "bounds": "[189,1693][954,1740]",
+    "index": 51
+  },
+  {
+    "class": "TextView",
+    "text": "Run multiple agents at once, talk to your code, and build your own workflows. What's New in Qoder 0.3.1 Hi Qinchen Jiang, Qoder 0.3.1 is now available. This release brings multi-tasking to a new",
+    "bounds": "[189,1748][954,1795]",
+    "index": 52
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,1711][1080,1795]",
+    "index": 53
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , no-reply, , Dify 登录验证码, , Dify 的登录验证码 复制并粘贴此验证码，注意验证码仅在接下来的 5 分钟内有效。 977774 如果您没有请求登录，请不要担心。您可以安全地忽略此电子邮件。, , ,  on Jan 22",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,1837][1080,2098]",
+    "index": 54
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,1837][189,2026]",
+    "index": 55
+  },
+  {
+    "class": "TextView",
+    "text": "no-reply",
+    "bounds": "[189,1879][922,1932]",
+    "index": 56
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 22",
+    "bounds": "[922,1889][1038,1929]",
+    "index": 57
+  },
+  {
+    "class": "TextView",
+    "text": "Dify 登录验证码",
+    "bounds": "[189,1940][954,1994]",
+    "index": 58
+  },
+  {
+    "class": "TextView",
+    "text": "Dify 的登录验证码 复制并粘贴此验证码，注意验证码仅在接下来的 5 分钟内有效。 977774 如果您没有请求登录，请不要担心。您可以安全地忽略此电子邮件。",
+    "bounds": "[189,2002][954,2056]",
+    "index": 59
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,1972][1080,2056]",
+    "index": 60
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , Google Cloud, ,  您已升级为付费 Google Cloud 账号, , 探索 Google Cloud 的完整功能权限 ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿, , ,  on Jan 21",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,2098][1080,2359]",
+    "index": 61
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,2098][189,2287]",
+    "index": 62
+  },
+  {
+    "class": "TextView",
+    "text": "Google Cloud",
+    "bounds": "[189,2140][927,2193]",
+    "index": 63
+  },
+  {
+    "class": "TextView",
+    "text": "Jan 21",
+    "bounds": "[927,2150][1038,2190]",
+    "index": 64
+  },
+  {
+    "class": "TextView",
+    "text": " 您已升级为付费 Google Cloud 账号",
+    "bounds": "[189,2201][954,2255]",
+    "index": 65
+  },
+  {
+    "class": "TextView",
+    "text": "探索 Google Cloud 的完整功能权限 ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿ ﻿",
+    "bounds": "[189,2263][954,2317]",
+    "index": 66
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[954,2233][1080,2317]",
+    "index": 67
+  },
+  {
+    "class": "ViewGroup",
+    "text": ", , , Google, , 您的账号启用了两步验证功能, , 您的账号启用了两步验证功能 qinchenjiang17@gmail.com 您的 Google 账号 qinchenjiang17@gmail.com 现已开启两步验证。在新设备或不受信任的设备上登录账号时，您需要完成第二重身份验证以验证您的身份。 避免您无法访问自己的账号！ 您可以添加备用电话号码或获取备用验证码，以便在无法完成第二重身份验证时使用。 您可以查看两步验证设置以进行更改。 您也可以, , ,  on Jan 21",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[0,2359][1080,2400]",
+    "index": 68
+  },
+  {
+    "class": "ImageView",
+    "action": [
+      "click"
+    ],
+    "bounds": "[0,2359][189,2400]",
+    "index": 69
+  },
+  {
+    "class": "Button",
+    "text": "Compose",
+    "desc": "Compose",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[662,2022][1017,2169]",
+    "index": 70
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Mail, 48 new notifications",
+    "action": [
+      "input"
+    ],
+    "bounds": "[98,2211][540,2337]",
+    "index": 71
+  },
+  {
+    "class": "FrameLayout",
+    "desc": "Meet",
+    "action": [
+      "click",
+      "input"
+    ],
+    "bounds": "[540,2211][982,2337]",
+    "index": 72
+  }
+]

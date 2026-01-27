@@ -1,0 +1,15 @@
+[
+  {
+    "reasoning": "Subject field is not visible yet and To field appears focused. Per override, first tap a blank white area outside the To field to remove focus before swiping up to reveal Subject. I will tap the blank area below the recipient section.",
+    "action_type": "click",
+    "target_element_index": null,
+    "coordinates": [
+      540,
+      980
+    ],
+    "input_text": null,
+    "scroll_direction": null,
+    "key_name": null,
+    "confidence": 0.74
+  }
+]
